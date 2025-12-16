@@ -1,0 +1,183 @@
+﻿:root{
+    --bg:#eef2f6;
+    --card:#ffffff;
+    --accent:#2563eb;
+    --muted:#64748b;
+}
+
+/* Dark mode overrides when body.dark is present */
+body.dark{background:#071426;color:#e6eef6}
+body.dark .container{background:transparent}
+body.dark .header h1{color:#e6eef6}
+body.dark .search input{background:#0f1724;color:#e6eef6;border-color:#0e1a2b}
+body.dark .search input::placeholder{color:#7f98ad}
+body.dark .search button{background:#1f6feb;color:#e6eef6}
+body.dark .controls button{background:transparent;border-color:#274156;color:#dbeafe}
+body.dark .history button{background:transparent;border-color:#274156;color:#dbeafe}
+body.dark .weather-result{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));}
+body.dark .city, body.dark .temp{color:#e6eef6}
+body.dark .desc, body.dark .meta{color:#9fb4c8}
+body.dark .forecast .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));box-shadow:none;color:#dbeafe}
+body.dark #hourlyGraph{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));}
+body.dark #hourlyGraph .bar{background:transparent}
+body.dark #dailyList .day{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));box-shadow:none;color:#dbeafe}
+body.dark .wind-arrow{background:linear-gradient(180deg,#0f1724,#0b1520);box-shadow:0 8px 18px rgba(0,0,0,.35)}
+body.dark .speed-value{color:#e6eef6}
+body.dark .content{background:linear-gradient(180deg, rgba(8,10,15,0.95), #071427)}
+body.dark .provider-note{color:#9fb4c8}
+
+/* Stronger dark-mode background overrides to match previous deep theme */
+body.dark .weather-bg.clear{background:radial-gradient(circle at 10% 20%, rgba(255,223,93,0.06), rgba(255,223,93,0.02) 8%, transparent 30%), linear-gradient(180deg,#071427 0%, #041126 60%);opacity:1}
+body.dark .weather-bg.clear::after{background:radial-gradient(circle at 80% 10%, rgba(0,0,0,0.12), transparent 20%);mix-blend-mode:screen}
+body.dark .weather-bg.clouds{background:linear-gradient(180deg,#071427 0%, #03101a 60%)}
+body.dark .weather-bg.clouds::before{background:linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));filter:blur(18px);opacity:0.14;box-shadow:0 30px 60px rgba(0,0,0,0.45)}
+body.dark .weather-bg.clouds::after{background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));filter:blur(12px);opacity:0.12}
+body.dark .weather-bg.rain{background:linear-gradient(180deg,#061426 0%, #021018 60%)}
+body.dark .weather-bg.rain::before{background-image: repeating-linear-gradient(180deg, rgba(255,255,255,0.01) 0 1px, transparent 1px 20px);mix-blend-mode:overlay;opacity:0.08}
+
+/* Dark container/content strong contrast */
+body.dark .container, body.dark .content{background:linear-gradient(180deg, rgba(6,10,17,0.85), rgba(4,8,18,0.95));box-shadow:0 14px 40px rgba(2,6,23,0.45);border:1px solid rgba(255,255,255,0.03)}
+body.dark .container{color:#dbeafe}
+
+/* Search and controls */
+body.dark .search input{background:#071425;border:1px solid rgba(255,255,255,0.04);color:#e6eef6}
+body.dark .search input::placeholder{color:#89a6c0}
+body.dark .search button{background:#0b63d8;color:#fff}
+body.dark .controls button, body.dark .history button{background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.04);color:#dbeafe}
+
+/* Hourly / daily cards and graph */
+body.dark #hourlyGraph{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.03)}
+body.dark #hourlyGraph .bar .temp, body.dark #hourlyGraph .bar small, body.dark #hourlyGraph .bar .pop{color:#cfe6ff}
+body.dark #dailyList .day{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.03);box-shadow:0 6px 18px rgba(0,0,0,0.45)}
+
+/* Wind arrow styles */
+body.dark .wind-arrow svg path{stroke:#dbeafe}
+body.dark .wind-arrow{background:linear-gradient(180deg,#071427,#021018);box-shadow:0 10px 22px rgba(0,0,0,0.5)}
+
+/* Make loader and muted text more visible */
+body.dark .loader{border-top-color:#6aa0ff}
+body.dark .muted{color:#99b7cf}
+
+/* Ensure provider note and footer are readable */
+body.dark .provider-note{color:#9fb4c8}
+
+
+*{box-sizing:border-box}
+body{
+    font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    margin:0; background:var(--bg); -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+    display:flex; align-items:center; justify-content:center; min-height:100vh; padding:32px;
+}
+
+.container{
+    width:100%; max-width:1100px; background:linear-gradient(180deg, rgba(255,255,255,0.95), var(--card)); border-radius:12px; padding:28px; box-shadow:0 10px 30px rgba(2,6,23,.08); min-height:78vh; margin:auto
+}
+
+.header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.header h1{margin:0;font-size:1.6rem;color:#0f172a}
+.header button{background:transparent;border:1px solid #e2e8f0;padding:8px 10px;border-radius:8px;cursor:pointer;color:var(--muted)}
+
+.search{display:flex;gap:10px;margin-bottom:12px}
+.search input{flex:1;padding:12px;border-radius:8px;border:1px solid #e6edf3}
+.search button{background:var(--accent);color:white;padding:10px 14px;border-radius:8px;border:none;cursor:pointer}
+.search button:hover{filter:brightness(.95)}
+
+/* toggles */
+.controls button{background:#fff;border:1px solid #e6edf3;padding:8px 10px;border-radius:8px;cursor:pointer}
+body.dark .controls button{background:transparent;border-color:#213246;color:#dbeafe}
+
+.history{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.history button{background:#fff;border:1px solid #eef2f6;padding:6px 10px;border-radius:999px;cursor:pointer;color:var(--muted);font-size:0.95rem}
+
+.weather-result{display:grid;grid-template-columns:140px 1fr;gap:18px;align-items:center;padding:18px;border-radius:10px;background:linear-gradient(180deg, rgba(37,99,235,0.06), rgba(99,102,241,0.03));}
+.weather-main{display:flex;flex-direction:column;align-items:center}
+.weather-main img{width:100px;height:100px}
+.city{font-size:1.4rem;font-weight:700;color:#07133b;margin:0}
+.temp{font-size:1.8rem;font-weight:800;margin:6px 0}
+.desc{color:var(--muted);margin-bottom:6px}
+.meta{color:var(--muted);font-size:0.95rem}
+
+.forecast{display:flex;gap:10px;margin-top:12px}
+.forecast .card{background:white;padding:8px;border-radius:8px;text-align:center;box-shadow:0 4px 12px rgba(2,6,23,.04);min-width:80px}
+
+.loader{width:28px;height:28px;border-radius:50%;border:4px solid rgba(0,0,0,0.08);border-top-color:var(--accent);animation:spin 1s linear infinite;margin:0 auto}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+@media (max-width:640px){.weather-result{grid-template-columns:1fr; text-align:center}.weather-main img{width:86px}}
+
+.muted{color:var(--muted)}
+
+.bg-clear{background:linear-gradient(180deg,#fef3c7,#fff)}
+.bg-clouds{background:linear-gradient(180deg,#e6eefc,#f8fafc)}
+.bg-rain{background:linear-gradient(180deg,#e6f6ff,#f3f8fb)}
+
+.hidden{display:none}
+
+/* Fullscreen animated weather backgrounds */
+.weather-bg{position:fixed;inset:0;z-index:-2;pointer-events:none;transition:opacity .6s ease;border-radius:0}
+.weather-bg::before,.weather-bg::after{content:"";position:absolute;inset:0;transition:opacity .6s}
+
+/* Clear / Sunny */
+.weather-bg.clear{background:radial-gradient(circle at 10% 20%, rgba(255,245,157,0.55), rgba(255,245,157,0.08) 8%, transparent 30%), linear-gradient(180deg,#fdfefe 0%, #e9f2ff 60%);opacity:1}
+.weather-bg.clear::after{content:"";background:radial-gradient(circle at 80% 10%, rgba(255,223,93,0.25), transparent 20%);mix-blend-mode:screen}
+
+/* Clouds: moving soft clouds */
+.weather-bg.clouds{background:linear-gradient(180deg,#f3f6f9 0%, #e6eef6 60%);}
+.weather-bg.clouds::before{content:"";height:120px;left:-20%;right:-20%;top:18%;background:linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.85));filter:blur(18px);transform:translateX(0);opacity:.95;box-shadow: 0 30px 60px rgba(0,0,0,0.04);animation:clouds-move 30s linear infinite}
+.weather-bg.clouds::after{content:"";height:100px;left:-30%;right:-30%;top:40%;background:linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,255,255,0.78));filter:blur(14px);transform:translateX(0);opacity:.9;animation:clouds-move 45s linear infinite reverse}
+
+@keyframes clouds-move{from{transform:translateX(-10%)}to{transform:translateX(10%)}}
+
+/* Rain: subtle dark sky + falling lines */
+.weather-bg.rain{background:linear-gradient(180deg,#dfeefa 0%, #e9eef5 50%, #cfe4ef 100%)}
+.weather-bg.rain::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(180deg, rgba(255,255,255,0.02) 0 1px, transparent 1px 20px);mix-blend-mode:overlay}
+.weather-bg.rain::after{content:"";position:absolute;inset:0;background-image:linear-gradient(transparent, rgba(0,0,0,0.02));}
+.weather-bg.rain .raindrop{display:none}
+
+/* Add falling lines pseudo-element for rain animation */
+.weather-bg.rain::before{background-image: radial-gradient(circle at 10% 10%, rgba(255,255,255,0.02), transparent 8%), repeating-linear-gradient(180deg, rgba(255,255,255,0.02) 0 1px, transparent 1px 22px); animation:rain-fall 0.9s linear infinite}
+@keyframes rain-fall{0%{background-position:0 0}100%{background-position:0 30px}}
+
+/* Make sure container sits above background */
+.container{position:relative;z-index:2;width:100%;}
+
+/* inner centered content box (keeps background full-bleed while centering the app) */
+.content{width:100%;max-width:1100px;background:linear-gradient(180deg, rgba(255,255,255,0.95), var(--card));border-radius:12px;padding:28px;box-shadow:0 10px 30px rgba(2,6,23,.08);min-height:78vh;margin:48px auto}
+
+/* hourly graph */
+/* hourly graph now shows stacked info: icon, temp, rain chance, and time */
+#hourlyGraph{width:100%;min-height:120px;background:linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0.4));border-radius:8px;padding:10px;display:flex;align-items:flex-end;justify-content:center;gap:12px}
+#hourlyGraph .bar{flex:0 0 56px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:6px;border-radius:8px;background:transparent}
+#hourlyGraph .bar:hover{background:rgba(37,99,235,0.04)}
+#hourlyGraph .bar img{width:36px;height:36px;object-fit:contain;margin-bottom:6px;opacity:0.95}
+#hourlyGraph .bar .temp{font-weight:700;margin-bottom:4px}
+#hourlyGraph .bar .pop{font-size:12px;color:var(--muted)}
+#hourlyGraph .bar small{font-size:11px;margin-top:8px;color:var(--muted)}
+
+/* uv timeline */
+#uvTimeline{display:flex;gap:6px;align-items:center}
+#uvTimeline .uv{width:36px;height:36px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-weight:700}
+.uv-low{background:#ecfdf5;color:#065f46}
+.uv-med{background:#fffbeb;color:#92400e}
+.uv-high{background:#fff1f2;color:#9f1239}
+
+/* wind display */
+#windDisplay{display:flex;align-items:center;gap:12px}
+.wind-arrow{width:72px;height:72px;border-radius:12px;background:linear-gradient(180deg,#fff,#f6f9ff);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 18px rgba(2,6,23,.06);flex-shrink:0}
+.wind-speed-big{display:flex;flex-direction:column;align-items:flex-start}
+.speed-value{font-size:1.6rem;font-weight:800;color:#07133b;line-height:1}
+.speed-unit{font-size:0.95rem;color:var(--muted);margin-top:2px}
+.speed-sub{font-size:0.85rem;color:var(--muted);margin-top:6px}
+
+/* daily cards */
+#dailyList .day{background:#fff;padding:10px;border-radius:8px;box-shadow:0 6px 14px rgba(2,6,23,.04);min-width:120px;text-align:center}
+
+/* Dark mode tweaks for visibility */
+body.dark .muted{color:#9fb4c8}
+body.dark #hourlyGraph{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));}
+body.dark #hourlyGraph .bar .temp, body.dark .speed-value{color:#e6eef6}
+body.dark #dailyList .day{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));box-shadow:none;color:#dbeafe}
+body.dark .city, body.dark .temp{color:#e6eef6}
+body.dark .desc, body.dark .meta{color:#a9bfd2}
+body.dark .content{background:linear-gradient(180deg, rgba(8,10,15,0.95), #071427)}
+

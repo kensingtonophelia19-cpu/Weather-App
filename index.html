@@ -1,0 +1,70 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="weatherBg" class="weather-bg" aria-hidden="true"></div>
+    <div class="container">
+        <header class="header">
+            <h1>Weather Dashboard</h1>
+            <div style="display:flex;gap:8px;align-items:center">
+                <button id="locBtn" title="Use current location">Use my location</button>
+                <div class="controls" style="display:flex;gap:8px;align-items:center">
+                    <button id="unitToggle" title="Toggle units">°C</button>
+                    <button id="darkToggle" title="Toggle dark mode">🌙</button>
+                </div>
+            </div>
+        </header>
+
+        <div class="search">
+            <input type="text" id="cityInput" placeholder="Enter city name (e.g., Manila)" aria-label="City name">
+            <button id="searchBtn">Search</button>
+        </div>
+
+        <div class="history-row" style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+            <div id="history" class="history"></div>
+            <div style="display:flex;gap:8px;align-items:center">
+                <button id="clearHistoryBtn" title="Clear recent searches" style="background:#fff;border:1px solid #eef2f6;padding:8px 10px;border-radius:8px;cursor:pointer;color:var(--muted)">Clear history</button>
+            </div>
+        </div>
+
+        <div id="weatherResult" class="weather-result" role="region" aria-live="polite">
+            <!-- populated by JS -->
+        </div>
+
+        <div class="details-panel" style="margin-top:18px">
+            <section class="hourly-section">
+                <h4>Hourly (next 12 hours)</h4>
+                <div id="hourlyGraph" style="margin-top:8px"></div>
+            </section>
+
+            <section class="daily-section" style="margin-top:14px">
+                <h4>Weekly Forecast</h4>
+                <div id="dailyList" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px"></div>
+            </section>
+
+            <section class="uv-wind" style="display:flex;gap:20px;margin-top:14px;align-items:flex-start">
+                <div style="flex:1">
+                    <!-- UV Index removed due to inconsistent provider data -->
+                    <div id="uvTimeline" style="display:none"></div>
+                </div>
+                <div style="width:280px">
+                    <h4>Wind</h4>
+                    <div id="windDisplay" style="margin-top:8px"></div>
+                </div>
+            </section>
+
+            <section class="provider-note" style="margin-top:18px;font-size:0.9rem;color:var(--muted)">
+                <strong>Data provider:</strong> OpenWeatherMap. <strong>Privacy:</strong> This app uses only the location and inputs you provide locally in your browser. We do not collect or sell your location data. For production apps, include a full privacy policy.
+            </section>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
